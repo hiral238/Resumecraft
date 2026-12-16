@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ResumeCraft | Student Resume Builder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">R</span> ResumeCraft</a>
+    <span class="tagline">Build a resume that opens doors.</span>
+    <button class="btn btn-primary" id="downloadTop">Download PDF ↓</button>
+  </header>
+
+  <main class="app-shell">
+    <section class="intro">
+      <p class="eyebrow">STUDENT RESUME BUILDER</p>
+      <h1>Your next opportunity<br><span>starts with a great resume.</span></h1>
+      <p>Fill in your details, choose a style, and watch your resume come together.</p>
+    </section>
+
+    <div class="workspace">
+      <section class="editor panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">YOUR DETAILS</p><h2>Build your resume</h2></div>
+          <span class="step">01 / 02</span>
+        </div>
+
+        <form id="resumeForm">
+          <div class="form-section">
+            <h3><span>01</span> Personal information</h3>
+            <div class="field-grid">
+              <label class="full">Full name<input id="name" placeholder="e.g. Aanya Sharma" value="Aanya Sharma"></label>
+              <label>Email address<input id="email" type="email" placeholder="you@example.com" value="aanya.sharma@email.com"></label>
+              <label>Phone number<input id="phone" placeholder="+91 98765 43210" value="+91 98765 43210"></label>
+              <label class="full">Location<input id="location" placeholder="City, Country" value="Ahmedabad, India"></label>
+              <label class="full">Professional summary<textarea id="summary" rows="3" placeholder="Write 2–3 lines about yourself...">Motivated Computer Science student with a passion for web development and problem-solving. Eager to apply technical skills to real-world projects and learn from a collaborative team.</textarea></label>
+              <label class="full">LinkedIn / Portfolio<input id="links" placeholder="linkedin.com/in/yourname | portfolio.com" value="linkedin.com/in/aanya-sharma"></label>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3><span>02</span> Education</h3>
+            <div class="field-grid">
+              <label class="full">Degree / Course<input id="degree" value="B.Tech in Computer Science"></label>
+              <label>College / University<input id="college" value="ABC Institute of Technology"></label>
+              <label>Graduation year<input id="gradYear" value="2027"></label>
+              <label class="full">Additional details<input id="educationDetail" value="Relevant coursework: Data Structures, DBMS, Web Development"></label>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3><span>03</span> Skills</h3>
+            <label>Skills <small>Separate each skill with a comma</small>
+              <textarea id="skills" rows="3">HTML, CSS, JavaScript, C, Python, Problem Solving, Communication</textarea>
+            </label>
+          </div>
+
+          <div class="form-section">
+            <h3><span>04</span> Projects & experience</h3>
+            <label>Projects or experience <small>One item per line. Include a title and short description.</small>
+              <textarea id="projects" rows="5">Student Portfolio Website — Built a responsive personal portfolio using HTML, CSS and JavaScript.
+Weather App — Created a weather dashboard that displays live conditions using an API.</textarea>
+            </label>
+          </div>
+
+          <div class="form-section template-section">
+            <h3><span>05</span> Choose a template</h3>
+            <div class="templates">
+              <button type="button" class="template-card active" data-template="modern"><span class="mini modern-mini"><i></i><b></b><em></em></span><strong>Modern</strong><small>Clean & balanced</small></button>
+              <button type="button" class="template-card" data-template="classic"><span class="mini classic-mini"><i></i><b></b><em></em></span><strong>Classic</strong><small>Traditional & formal</small></button>
+              <button type="button" class="template-card" data-template="creative"><span class="mini creative-mini"><i></i><b></b><em></em></span><strong>Creative</strong><small>Bold & distinctive</small></button>
+            </div>
+          </div>
+        </form>
+        <button class="btn btn-primary download-wide" id="downloadBottom">Download resume as PDF ↓</button>
+        <p class="privacy-note">Your information stays in this browser. Nothing is uploaded.</p>
+      </section>
+
+      <section class="preview-area">
+        <div class="preview-toolbar"><div><span class="live-dot"></span><strong>Live preview</strong><small>Updates as you type</small></div><span class="a4-label">A4 DOCUMENT</span></div>
+        <article id="resume" class="resume modern">
+          <header class="resume-header">
+            <h1 id="pName">Aanya Sharma</h1>
+            <p id="pContact">Ahmedabad, India · +91 98765 43210 · aanya.sharma@email.com</p>
+            <p id="pLinks">linkedin.com/in/aanya-sharma</p>
+          </header>
+          <section class="resume-section" id="summarySection"><h2>Profile</h2><p id="pSummary"></p></section>
+          <section class="resume-section"><h2>Education</h2><div class="entry"><div class="entry-top"><strong id="pDegree"></strong><span id="pYear"></span></div><p id="pCollege"></p><p class="muted" id="pEducationDetail"></p></div></section>
+          <section class="resume-section"><h2>Skills</h2><ul id="pSkills" class="skill-list"></ul></section>
+          <section class="resume-section"><h2>Projects & Experience</h2><div id="pProjects"></div></section>
+        </article>
+        <p class="preview-hint">Tip: Keep your resume concise and tailor it to each internship.</p>
+      </section>
+    </div>
+    <footer>Made for students, by ResumeCraft <span>✦</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
